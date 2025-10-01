@@ -1,0 +1,73 @@
+# 🧪 Phishing Campaign Triage – Home Lab Project
+
+## 1. Objective
+Deconstruct a real-world phishing email in a controlled environment, identify Indicators of Compromise (IoCs), and document findings for defensive enrichment.
+
+---
+
+## 2. Environment & Tools
+- **Virtualization:** VirtualBox / VMware (isolated VM)
+- **OS:** Windows 10 VM + Kali Linux
+- **Analysis Tools:** VirusTotal, Any.Run, Joe Sandbox, Wireshark
+- **Isolation Measures:** No internet bridging, snapshots enabled, rollback ready
+
+---
+
+## 3. Email Analysis
+### 3.1 Header Review
+- Sender domain & IP
+- SPF/DKIM/DMARC results
+- Anomalies (e.g., mismatched “From” vs. “Reply-To”)
+
+### 3.2 Body & Social Engineering
+- Lure type: urgency, impersonation of trusted brand
+- Language cues: misspellings, urgency markers
+- Spoofed branding elements
+
+---
+
+## 4. Payload Analysis
+### 4.1 URLs
+- Extracted domains and redirect chains
+- Obfuscation techniques (hex encoding, shortened links, base64)
+- Sandbox detonation results
+
+### 4.2 Attachments
+- File type: `.docm` with embedded macros
+- Static analysis: hashes, metadata, macro inspection
+- Dynamic analysis: sandbox behavior, process tree, network calls
+
+---
+
+## 5. Indicators of Compromise (IoCs)
+
+| Type        | Value                          | Notes |
+|-------------|--------------------------------|-------|
+| Domain      | `malicious-example.com`        | Redirected to credential harvester |
+| File Hash   | `abcd1234efgh5678...`          | Malicious macro-enabled Word doc |
+| IP Address  | `192.0.2.123`                  | C2 server |
+| Email Addr  | `support@fakebank.com`         | Spoofed sender |
+
+---
+
+## 6. Findings & Impact
+- **Delivery Mechanism:** Macro-enabled document
+- **Exploitation Vector:** Credential harvesting
+- **Potential Impact:** Credential theft, lateral movement, ransomware staging
+
+---
+
+## 7. Defensive Recommendations
+- Block IoCs at firewall/proxy/EDR
+- Update detection rules (YARA, SIEM queries, IDS signatures)
+- User awareness training (highlighting lure tactics)
+- Enrich incident response playbooks
+
+---
+
+## 8. Conclusion
+This phishing campaign leveraged urgency-based social engineering and a malicious attachment to deliver a credential-harvesting payload. IoCs were extracted and documented for defensive use, and the workflow established here can be reused for future phishing triage exercises.
+
+---
+
+📌 *This project was conducted in a secure, isolated lab environment for educational and defensive research purposes only.*
